@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAT Reading — Inferences (Easy)</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f1117;
+    --paper: #faf8f3;
+    --cream: #f2ede3;
+    --gold: #c8922a;
+    --gold-light: #f0d89a;
+    --teal: #1a6b6b;
+    --teal-light: #d0eaea;
+    --red: #c0392b;
+    --red-light: #fde8e6;
+    --green: #1a7a4a;
+    --green-light: #d4f0e2;
+    --rule: #d4cec0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 56px 40px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,146,42,.25) 0%, transparent 70%);
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gold);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 14px;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero-sub {
+    font-size: 16px;
+    color: rgba(250,248,243,.65);
+    max-width: 560px;
+    line-height: 1.6;
+  }
+  .stats-row {
+    display: flex;
+    gap: 32px;
+    margin-top: 36px;
+    flex-wrap: wrap;
+  }
+  .stat { text-align: left; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: rgba(250,248,243,.5);
+    margin-top: 3px;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  .main { max-width: 960px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* ── NAV TABS ── */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--cream);
+    border-radius: 14px;
+    padding: 5px;
+    margin: 32px 0 0;
+    border: 1px solid var(--rule);
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 11px 20px;
+    border: none;
+    background: transparent;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #777;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .tab-btn.active {
+    background: var(--ink);
+    color: var(--paper);
+    box-shadow: 0 2px 8px rgba(0,0,0,.2);
+  }
+
+  /* ── THEORY PANEL ── */
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .theory-section {
+    background: white;
+    border: 1px solid var(--rule);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-top: 28px;
+  }
+  .theory-section-header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 18px 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .theory-section-header .icon {
+    width: 32px; height: 32px;
+    background: var(--gold);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+  .theory-section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+  }
+  .theory-body { padding: 28px; }
+
+  .theory-p {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #333;
+    margin-bottom: 16px;
+  }
+  .theory-p:last-child { margin-bottom: 0; }
+
+  .highlight-box {
+    background: var(--teal-light);
+    border-left: 4px solid var(--teal);
+    border-radius: 0 10px 10px 0;
+    padding: 16px 20px;
+    margin: 20px 0;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #1a3333;
+  }
+  .highlight-box strong { color: var(--teal); }
+
+  .warn-box {
+    background: #fff8e6;
+    border-left: 4px solid var(--gold);
+    border-radius: 0 10px 10px 0;
+    padding: 16px 20px;
+    margin: 20px 0;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .steps-list {
+    counter-reset: step;
+    list-style: none;
+    margin: 16px 0;
+  }
+  .steps-list li {
+    counter-increment: step;
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+    align-items: flex-start;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .steps-list li::before {
+    content: counter(step);
+    min-width: 28px; height: 28px;
+    background: var(--ink);
+    color: var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 13px;
+    flex-shrink: 0; margin-top: 1px;
+  }
+
+  .trap-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 20px 0;
+  }
+  @media(max-width:640px){ .trap-grid { grid-template-columns: 1fr; } }
+  .trap-card {
+    background: var(--red-light);
+    border: 1px solid #f0b8b0;
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .trap-card h4 { color: var(--red); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+  .trap-card p { font-size: 14px; line-height: 1.6; color: #4a2020; }
+
+  /* ── QUIZ PANEL ── */
+  .quiz-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .score-bar-wrap {
+    display: flex; align-items: center; gap: 12px; flex: 1; min-width: 200px;
+  }
+  .score-bar {
+    flex: 1; height: 8px; background: var(--cream);
+    border-radius: 100px; border: 1px solid var(--rule); overflow: hidden;
+  }
+  .score-bar-fill {
+    height: 100%; background: var(--gold);
+    border-radius: 100px; transition: width .5s ease;
+  }
+  .score-label { font-size: 13px; color: #777; white-space: nowrap; }
+
+  .btn-reset {
+    padding: 9px 20px;
+    background: transparent;
+    border: 1.5px solid var(--rule);
+    border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 500;
+    cursor: pointer; color: #555;
+    transition: all .15s;
+  }
+  .btn-reset:hover { border-color: var(--ink); color: var(--ink); }
+
+  /* ── QUESTION CARD ── */
+  .q-card {
+    background: white;
+    border: 1px solid var(--rule);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-top: 20px;
+    transition: box-shadow .2s;
+  }
+  .q-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 22px;
+    background: var(--cream);
+    border-bottom: 1px solid var(--rule);
+  }
+  .q-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 700; color: var(--ink);
+  }
+  .q-badge {
+    font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 100px;
+    background: var(--gold-light); color: #6b4a0a; font-weight: 600;
+  }
+  .q-status-icon {
+    font-size: 18px; transition: all .3s;
+  }
+
+  .q-body { padding: 22px 24px 8px; }
+  .q-passage {
+    font-size: 15px; line-height: 1.78;
+    color: #222;
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+  }
+  .q-instruction {
+    font-size: 14px; color: #666; font-style: italic; margin-bottom: 16px;
+  }
+
+  .options { list-style: none; padding: 0 0 16px; }
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    border: 1.5px solid var(--rule);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all .15s;
+    font-size: 14.5px;
+    line-height: 1.6;
+    background: white;
+  }
+  .option:hover:not(.disabled) {
+    border-color: var(--teal);
+    background: var(--teal-light);
+  }
+  .option.disabled { cursor: default; }
+  .option.correct {
+    border-color: var(--green);
+    background: var(--green-light);
+  }
+  .option.wrong {
+    border-color: var(--red);
+    background: var(--red-light);
+  }
+  .option.reveal-correct {
+    border-color: var(--green);
+    background: var(--green-light);
+    opacity: .75;
+  }
+  .opt-letter {
+    min-width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--cream);
+    border: 1.5px solid var(--rule);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 12px;
+    flex-shrink: 0;
+    transition: all .15s;
+  }
+  .option.correct .opt-letter { background: var(--green); color: white; border-color: var(--green); }
+  .option.wrong .opt-letter { background: var(--red); color: white; border-color: var(--red); }
+  .option.reveal-correct .opt-letter { background: var(--green); color: white; border-color: var(--green); }
+
+  .explanation {
+    display: none;
+    padding: 14px 20px 18px;
+    border-top: 1px solid var(--rule);
+    background: #fafafa;
+  }
+  .explanation.show { display: block; }
+  .exp-title {
+    font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--teal); font-weight: 600; margin-bottom: 8px;
+  }
+  .exp-text { font-size: 14px; line-height: 1.72; color: #444; }
+
+  /* ── SUMMARY PANEL ── */
+  .summary-card {
+    background: white;
+    border: 1px solid var(--rule);
+    border-radius: 20px;
+    padding: 36px;
+    margin-top: 28px;
+    text-align: center;
+  }
+  .summary-score-ring {
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    background: conic-gradient(var(--gold) var(--pct, 0%), var(--cream) 0%);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    position: relative;
+  }
+  .summary-score-ring::before {
+    content: '';
+    position: absolute; inset: 10px;
+    background: white; border-radius: 50%;
+  }
+  .summary-score-num {
+    position: relative; z-index: 1;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 900;
+  }
+  .summary-h { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 8px; }
+  .summary-sub { color: #888; font-size: 15px; margin-bottom: 28px; }
+  .summary-row {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 28px;
+  }
+  .summary-item {
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 14px 24px;
+    min-width: 100px;
+  }
+  .summary-item-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 700;
+  }
+  .summary-item-num.g { color: var(--green); }
+  .summary-item-num.r { color: var(--red); }
+  .summary-item-label { font-size: 12px; color: #888; margin-top: 2px; }
+  .btn-retry {
+    padding: 12px 32px;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 600;
+    cursor: pointer;
+    transition: opacity .15s;
+  }
+  .btn-retry:hover { opacity: .82; }
+
+  /* ── PROGRESS DOTS ── */
+  .progress-dots {
+    display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px;
+  }
+  .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--cream); border: 1.5px solid var(--rule);
+    transition: all .2s;
+  }
+  .dot.answered-correct { background: var(--green); border-color: var(--green); }
+  .dot.answered-wrong { background: var(--red); border-color: var(--red); }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-tag">📖 SAT Reading & Writing</div>
+  <h1>Inferences<br><span>Easy Level</span></h1>
+  <p class="hero-sub">Luyện tập kỹ năng suy luận — hoàn thành đoạn văn bằng lựa chọn logic nhất.</p>
+  <div class="stats-row">
+    <div class="stat">
+      <div class="stat-num">22</div>
+      <div class="stat-label">Câu hỏi</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">Easy</div>
+      <div class="stat-label">Độ khó</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">Inf.</div>
+      <div class="stat-label">Kỹ năng</div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('theory')">📚 Lý Thuyết</button>
+    <button class="tab-btn" onclick="switchTab('practice')">✏️ Bài Tập (22 câu)</button>
+    <button class="tab-btn" onclick="switchTab('summary')">📊 Kết Quả</button>
+  </div>
+
+  <!-- ══════════════ THEORY PANEL ══════════════ -->
+  <div id="panel-theory" class="panel active">
+
+    <div class="theory-section">
+      <div class="theory-section-header">
+        <div class="icon">🎯</div>
+        <h2>Inferences là gì?</h2>
+      </div>
+      <div class="theory-body">
+        <p class="theory-p">Dạng câu hỏi <strong>Inferences</strong> (Suy luận) yêu cầu bạn điền vào chỗ trống để hoàn thành một đoạn văn. Câu hỏi luôn là: <em>"Which choice most logically completes the text?"</em></p>
+        <p class="theory-p">Đây không phải là câu hỏi về ý kiến hay sáng tạo — chỉ có <strong>một đáp án duy nhất</strong> được hỗ trợ trực tiếp bởi thông tin trong đoạn văn. Bạn phải suy ra kết luận tự nhiên từ bằng chứng đã cho.</p>
+        <div class="highlight-box">
+          <strong>Nguyên tắc vàng:</strong> Đáp án đúng phải được <em>hỗ trợ trực tiếp</em> bởi nội dung đoạn văn — không quá rộng, không quá hẹp, không thêm thông tin mới.
+        </div>
+      </div>
+    </div>
+
+    <div class="theory-section">
+      <div class="theory-section-header">
+        <div class="icon">🔍</div>
+        <h2>Cấu trúc câu hỏi Inferences</h2>
+      </div>
+      <div class="theory-body">
+        <p class="theory-p">Mỗi câu hỏi có cấu trúc cố định:</p>
+        <ul class="steps-list">
+          <li><strong>Đoạn văn ngắn (3–6 câu):</strong> trình bày nghiên cứu, thí nghiệm, tình huống, hoặc lịch sử. Câu cuối kết thúc bằng dấu gạch ngang <code>_____</code>.</li>
+          <li><strong>Câu hỏi:</strong> "Which choice most logically completes the text?" — luôn cố định.</li>
+          <li><strong>4 lựa chọn (A–D):</strong> thường có cấu trúc ngữ pháp giống nhau, khác nhau về nội dung/phạm vi.</li>
+        </ul>
+        <div class="warn-box">
+          💡 <strong>Lưu ý quan trọng:</strong> Phần trống thường xuất hiện sau từ "suggesting that", "this finding suggests that", "therefore", hoặc "because" — đây là tín hiệu bạn cần tìm kết luận logic.
+        </div>
+      </div>
+    </div>
+
+    <div class="theory-section">
+      <div class="theory-section-header">
+        <div class="icon">📋</div>
+        <h2>Chiến lược làm bài 4 bước</h2>
+      </div>
+      <div class="theory-body">
+        <ul class="steps-list">
+          <li><strong>Đọc câu cuối trước:</strong> Xem chỗ trống cần điền gì. Từ dẫn dắt trước dấu <code>_____</code> rất quan trọng (<em>suggests that, therefore, because…</em>).</li>
+          <li><strong>Xác định bằng chứng chính:</strong> Đoạn văn nêu thí nghiệm, kết quả, hoặc tình huống gì? Câu nào là "dữ liệu" quan trọng nhất?</li>
+          <li><strong>Dự đoán câu trả lời trước khi xem options:</strong> Tự tóm tắt kết luận hợp lý bằng lời của bạn, rồi tìm option gần nhất.</li>
+          <li><strong>Loại trừ:</strong> Loại những đáp án quá rộng, quá cụ thể, hoặc đưa ra thông tin không có trong bài.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="theory-section">
+      <div class="theory-section-header">
+        <div class="icon">⚠️</div>
+        <h2>4 Bẫy phổ biến cần tránh</h2>
+      </div>
+      <div class="theory-body">
+        <div class="trap-grid">
+          <div class="trap-card">
+            <h4>🪤 Bẫy 1: Quá rộng</h4>
+            <p>Đáp án đúng về <em>hướng</em> nhưng nói quá nhiều hơn những gì bài văn hỗ trợ. Bài nói về A thì đáp án không được kết luận về B.</p>
+          </div>
+          <div class="trap-card">
+            <h4>🪤 Bẫy 2: Thông tin ngoài bài</h4>
+            <p>Đáp án có vẻ đúng theo kiến thức thực tế nhưng <em>không được nhắc đến</em> trong đoạn văn. SAT chỉ tính bằng chứng từ văn bản.</p>
+          </div>
+          <div class="trap-card">
+            <h4>🪤 Bẫy 3: Đảo ngược logic</h4>
+            <p>Đáp án nói ngược với bằng chứng. Ví dụ: bài nói X giúp Y, nhưng đáp án sai lại nói X không ảnh hưởng đến Y.</p>
+          </div>
+          <div class="trap-card">
+            <h4>🪤 Bẫy 4: Chỉ đúng một phần</h4>
+            <p>Đáp án đúng với <em>một phần</em> bằng chứng nhưng bỏ qua phần còn lại. Phải kiểm tra đáp án với toàn bộ nội dung bài.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="theory-section">
+      <div class="theory-section-header">
+        <div class="icon">💡</div>
+        <h2>Các dạng Inference thường gặp</h2>
+      </div>
+      <div class="theory-body">
+        <p class="theory-p">Trong bộ đề này, bạn sẽ gặp các kiểu câu sau:</p>
+        <ul class="steps-list">
+          <li><strong>Nghiên cứu/thí nghiệm → Kết luận:</strong> Mô tả thí nghiệm, nêu kết quả, hỏi kết luận suy ra được. <em>(Q1 – metan & cây thủy sinh, Q4 – chạm vào sản phẩm)</em></li>
+          <li><strong>So sánh → Điểm khác biệt:</strong> So sánh hai nhóm/trường hợp, hỏi sự khác biệt chính. <em>(Q2 – mô hình giá nhạc, Q14 – công cụ của quạ)</em></li>
+          <li><strong>Nguyên nhân → Hệ quả:</strong> Bài nêu nguyên nhân, hỏi hệ quả logic. <em>(Q3 – hết bản quyền Sherlock Holmes, Q11 – đèn đường & người đi xe đạp)</em></li>
+          <li><strong>Tình huống → Suy luận về hành vi/sự kiện:</strong> Mô tả tình huống, hỏi điều gì có thể xảy ra. <em>(Q17 – viola player, Q9 – Queen Merneith)</em></li>
+        </ul>
+        <div class="highlight-box">
+          <strong>Mẹo nhanh:</strong> Với câu hỏi Inference dạng Easy, đáp án đúng thường là câu "bình thường nhất" — không quá dramatic, không đưa ra tuyên bố quá lớn. Hãy chọn đáp án mà toàn bộ đoạn văn "hướng về".
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /theory panel -->
+
+  <!-- ══════════════ PRACTICE PANEL ══════════════ -->
+  <div id="panel-practice" class="panel">
+
+    <div class="quiz-controls">
+      <div>
+        <div class="score-label" id="score-text">0 / 22 đã trả lời</div>
+        <div class="progress-dots" id="progress-dots"></div>
+      </div>
+      <button class="btn-reset" onclick="resetQuiz()">↺ Làm lại</button>
+    </div>
+
+    <div id="questions-container"></div>
+
+  </div><!-- /practice panel -->
+
+  <!-- ══════════════ SUMMARY PANEL ══════════════ -->
+  <div id="panel-summary" class="panel">
+    <div class="summary-card" id="summary-card">
+      <p style="color:#888;font-size:15px;">Hoàn thành bài tập để xem kết quả tổng hợp.</p>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+const QUESTIONS = [
+  {
+    id: "01989d77",
+    passage: "Microbes that live in shallow lakes and ponds produce methane, a harmful greenhouse gas. Ecologist Ralf Aben and his team wanted to see how different types of shallow-water plants might affect the amount of methane that escapes into the atmosphere. Aben's team set up some water tanks with soil and microbes from local ponds. Some tanks had a type of underwater plant that grows in the soil called watermilfoil. Other tanks had either duckweed, a type of plant that floats on the water's surface, or algae. Aben and his team found that tanks with duckweed and algae released higher levels of methane than tanks with watermilfoil did. This finding suggests that _____",
+    instruction: "Which choice most logically completes the text?",
+    options: [
+      "the presence of some kinds of underwater plants like watermilfoil helps prevent methane from escaping shallow lakes and ponds.",
+      "shallow lakes and ponds release more methane than deeper bodies of water because shallow bodies of water usually have more plants than deep bodies of water do.",
+      "shallow lakes and ponds are more likely to contain algae than to contain either watermilfoil or duckweed.",
+      "having a mix of algae, underwater plants, and floating plants is the best way to reduce the amount of methane in shallow lakes and ponds."
+    ],
+    correct: 0,
+    explanation: "Bài nêu rằng bể có watermilfoil thải ít methane hơn bể có duckweed/algae. Kết luận trực tiếp: watermilfoil (cây dưới nước) giúp hạn chế methane thoát ra. Đáp án A nắm đúng bằng chứng này. B nói về hồ sâu/nông — không có trong bài. C nói về tỉ lệ loài cây — không liên quan. D nói 'hỗn hợp là tốt nhất' — bài không nói điều này."
+  },
+  {
+    id: "4603d1f7",
+    passage: "In their book Smart Pricing, Jagmohan Raju and Z. John Zhang consider musicians' use of the nontraditional \"pay as you wish\" pricing model. This model generally offers listeners the choice to pay more or less than a suggested price for a song or album—or even to pay nothing at all. As the authors note, that's the option most listeners chose for an album by the band Harvey Danger. Only about 1% opted to pay for the album, resulting in earnings below the band's expectations. But the authors also discuss musician Jane Siberry, who saw significant earnings from her \"pay as you wish\" online music store as a result of many listeners choosing to pay more than the store's suggested prices. Hence, the \"pay as you wish\" model may _____",
+    instruction: "Which choice most logically completes the text?",
+    options: [
+      "prove financially successful for some musicians but disappointing for others.",
+      "hold greater financial appeal for bands than for individual musicians.",
+      "cause most musicians who use the model to lower the suggested prices of their songs and albums over time.",
+      "more strongly reflect differences in certain musicians' popularity than traditional pricing models do."
+    ],
+    correct: 0,
+    explanation: "Bài so sánh hai trường hợp trái ngược: Harvey Danger (thất vọng) và Jane Siberry (thành công). Kết luận hợp lý nhất là mô hình này có thể thành công với người này nhưng thất vọng với người khác. Đáp án A trực tiếp phản ánh sự đối lập này. B nói về ban nhạc vs nghệ sĩ solo — bài không phân tích theo hướng này. C và D đưa ra kết luận không có trong bài."
+  },
+  {
+    id: "20000f5f",
+    passage: "Arthur Conan Doyle's stories about detective Sherlock Holmes were published between 1887 and 1927. They have inspired countless successful adaptations, including comic strips, movies, and a television series Sherlock Hound, directed by Hayao Miyazaki, who is celebrated for his animated movies. Until 2014, these stories were copyrighted. The right to adapt was only available to those who could afford the copyright fee and gain approval from the strict copyright holders of Doyle's estate. Some journalists predict that the number of Sherlock Holmes adaptations is likely to increase since the end of copyright means that _____",
+    instruction: "Which choice most logically completes the text?",
+    options: [
+      "Doyle's original stories will become hard to find.",
+      "people will become more interested in detective stories than they were in the 1800s.",
+      "producing adaptations will become easier and less expensive.",
+      "the former copyright holders of Doyle's estate will return fees they collected."
+    ],
+    correct: 2,
+    explanation: "Bài nói rằng trước 2014, chỉ ai đủ tiền trả phí bản quyền và được chấp thuận mới có thể làm phim. Hết bản quyền → không còn rào cản đó → việc làm phim chuyển thể sẽ dễ hơn và rẻ hơn. Đáp án C nắm chính xác logic này. A, B, D đều không có cơ sở từ văn bản."
+  },
+  {
+    id: "6bc0e595",
+    passage: "One aspect of in-person shopping that online shopping can't replicate is the opportunity to touch a product before buying it. Does this difference matter? In an experiment, researchers asked one group of participants to touch a mug and a toy, while another group was prohibited from touching the two items. The participants were then asked how much money they'd pay for the items. People who got to touch the items were willing to pay much more money for them than were people who weren't allowed to touch the items. This finding suggests that _____",
+    instruction: "Which choice most logically completes the text?",
+    options: [
+      "people who mainly shop online probably spend more money every month than people who mainly shop in person do.",
+      "in-person shopping may make products seem more valuable than they seem if only viewed online.",
+      "retailers with in-person and online stores should charge the same price for a given product in both places.",
+      "online retailers may be able to raise the prices they charge for products that are only available online."
+    ],
+    correct: 1,
+    explanation: "Kết quả thí nghiệm: chạm vào đồ vật → sẵn sàng trả nhiều tiền hơn. Kết hợp với câu mở đầu (mua online không thể chạm), kết luận hợp lý: mua trực tiếp (được chạm) làm sản phẩm có vẻ giá trị hơn so với nhìn online. Đáp án B nắm đúng liên kết này. A, C, D đều thêm thông tin ngoài phạm vi bài."
+  },
+  {
+    id: "c4d43991",
+    passage: "Archaeologists have been debating the origin of a rare form of lead found in Shang dynasty (1766–1046 BCE) bronze artifacts since its presence was discovered in China in the 1990s. Different researchers have proposed theories on which regions of the world would have had the raw materials containing the specific lead in these artifacts, but no conclusive evidence has been presented. What is intriguing is that bronze artifacts from China dated after the Shang dynasty do not contain this form of lead, suggesting that _____",
+    instruction: "Which choice most logically completes the text?",
+    options: [
+      "Shang dynasty bronze pieces are rare and therefore more valuable than those from other time periods.",
+      "the source of some of the raw materials used to make bronze was exploited only until the end of the Shang dynasty.",
+      "bronze was used for a short time during the Shang dynasty before different metals were used to make artifacts.",
+      "methods used to analyze bronze artifacts are not useful on pieces that are dated after the Shang dynasty."
+    ],
+    correct: 1,
+    explanation: "Bài nêu rằng dạng chì đặc biệt này chỉ có trong đồ đồng triều Thương, sau đó không còn nữa. Kết luận hợp lý: nguồn nguyên liệu tạo ra loại chì đó chỉ được khai thác đến cuối triều Thương. Đáp án B phản ánh chính xác điều này. A nói về giá trị — không liên quan. C sai vì đồng vẫn được dùng sau triều Thương, chỉ là không có loại chì đó. D về phương pháp phân tích — không có trong bài."
+  },
+  {
+    id: "dbbbc5dd",
+    passage: "Off-off-Broadway theaters emerged in the late 1950s as a rebellion against mainstream Broadway theaters in New York, freeing artists to create productions that were more experimental than typical Broadway shows. One such artist was playwright María Irene Fornés. Working with off-off Broadway theaters enabled Fornés not only to direct her own plays but also to direct them exactly as she intended them to be staged, regardless of how strange the results might have seemed to audiences accustomed to Broadway shows. In this way, Fornés _____",
+    instruction: "Which choice most logically completes the text?",
+    options: [
+      "wrote plays that would have been too expensive to produce if someone else had directed the production.",
+      "recognized that staging an off-off-Broadway play was more complicated than staging a Broadway play.",
+      "would have been more famous if she had created plays that were mainstream instead of experimental.",
+      "illustrates the artistic opportunity offered by off-off Broadway theaters."
+    ],
+    correct: 3,
+    explanation: "Bài giới thiệu off-off-Broadway là nơi cho phép nghệ thuật thực nghiệm, rồi lấy Fornés làm ví dụ điển hình. Kết luận: Fornés minh họa cho cơ hội nghệ thuật mà các nhà hát này mang lại. Đáp án D nắm đúng chức năng của đoạn văn. A nói về chi phí — không có trong bài. B, C đưa ra kết luận không được hỗ trợ."
+  },
+  {
+    id: "8a3ecac6",
+    passage: "North American gray wolves usually have mixed gray and white fur, but some members of the species have a version of a gene, or gene variant, that gives them a mostly black coat instead. Sarah Cubaynes and her team studied twelve populations of North American gray wolves. They found that the black-furred wolves are more common in areas where outbreaks of distemper virus happen regularly. The team also discovered that the black-furred wolves are more likely to be immune to distemper than the gray-furred wolves are. Taken together, these findings suggest that _____",
+    instruction: "Which choice most logically completes the text?",
+    options: [
+      "North American gray wolves experience more outbreaks of distemper virus than other wolf species do.",
+      "the gene variant that results in black fur may be linked to immunity to the distemper virus.",
+      "the average life span of gray wolves is likely to increase over time because of a particular gene variant.",
+      "gray-furred wolves will soon replace black-furred wolves across North America."
+    ],
+    correct: 1,
+    explanation: "Bài nêu hai phát hiện liên quan: (1) sói đen phổ biến ở vùng có distemper, (2) sói đen có khả năng miễn dịch với distemper cao hơn. Cả hai cùng chỉ ra rằng gen tạo màu đen có thể liên kết với khả năng miễn dịch với distemper. Đáp án B nắm đúng sự liên kết này. A về các loài sói khác — ngoài phạm vi bài. C, D đưa ra dự đoán không có cơ sở."
+  },
+  {
+    id: "4025e00c",
+    passage: "In the 1950s and '60s, plant breeders created shorter varieties of wheat and rice plants with improved yields. Kelly Gillespie, Rex Bernardo, and other plant specialists are building on that work by exploring the development of shorter corn varieties. Greater height can allow individual plants to produce more ears of corn. However, greater height also makes the stalks more likely to snap or be uprooted in strong winds before the corn can be harvested. Because of this trade-off, some plant specialists suggest that shorter corn varieties will actually _____",
+    instruction: "Which choice most logically completes the text?",
+    options: [
+      "help improve yields of harvested corn by being more likely to survive in severe winds.",
+      "be more likely to be uprooted due to the weight of the corn on the stalks.",
+      "require more land for planting than short varieties of wheat and rice typically do.",
+      "begin developing more ears of corn on each plant than the tallest variety of corn currently does."
+    ],
+    correct: 0,
+    explanation: "Bài nêu trade-off: cây cao → nhiều bắp nhưng dễ gãy trước gió. Vì vậy, cây ngô thấp hơn sẽ ít bị gãy/bật gốc → sống sót qua gió mạnh → cải thiện sản lượng thu hoạch thực tế. Đáp án A nắm đúng logic này. B sai vì cây thấp thì khó bị bật gốc hơn. C về đất trồng — không có trong bài. D không có cơ sở từ bài."
+  },
+  {
+    id: "fc1259dd",
+    passage: "Archaeologist Christiana Kohler and her team excavated the Egyptian tomb of Queen Merneith, the wife of a First Dynasty pharaoh. Some scholars claim that she also ruled Egypt on her own and was actually the first female pharaoh. The team found a tablet in Merneith's tomb with writing suggesting that she was in charge of the country's treasury and other central offices. Whether Merneith was a pharaoh or not, this discovery supports the idea that Merneith likely _____",
+    instruction: "Which choice most logically completes the text?",
+    options: [
+      "had an important role in Egypt's government.",
+      "lived after rather than before the First Dynasty of Egypt.",
+      "traveled beyond Egypt's borders often.",
+      "created a new form of writing in Egypt."
+    ],
+    correct: 0,
+    explanation: "Bằng chứng trực tiếp: tấm bảng trong mộ ghi rằng bà phụ trách kho bạc và các cơ quan trung ương. Điều này cho thấy bà có vai trò quan trọng trong chính quyền. Đáp án A là kết luận trực tiếp và thận trọng từ bằng chứng. B, C, D đều không có cơ sở từ văn bản."
+  },
+  {
+    id: "fcae209f",
+    passage: "The Nacional tree is a rare variety of cacao. Nacionals were thought to have gone extinct by the twentieth century due to a fungus. This fungus can spread from tree to nearby tree through the air and causes disease. But around 2013, cacao expert Servio Pachard located some of these Nacional trees. The trees were in the Piedra de Plata coastal forest, within a hard-to-reach valley in Ecuador. Conservationists inferred that the Nacional trees in Piedra de Plata might have avoided the diseases that wiped out the other Nacionals because _____",
+    instruction: "Which choice most logically completes the text?",
+    options: [
+      "early twentieth-century scientists did not know why so many Nacionals were becoming infected.",
+      "the ability of the fungus to travel through the air was only recently discovered.",
+      "they were too far from the other Nacional trees infected by the fungus to become infected themselves.",
+      "the chocolate made from their pods was highly valued."
+    ],
+    correct: 2,
+    explanation: "Bài nêu rằng nấm lan qua không khí từ cây này sang cây gần đó. Những cây sống sót nằm trong thung lũng khó tiếp cận — nghĩa là cách xa những cây bị nhiễm. Kết luận: chúng sống sót vì quá xa để bị lây. Đáp án C nắm đúng logic này. A về kiến thức các nhà khoa học thế kỷ 20 — không liên quan đến kết luận. B, D không có cơ sở."
+  },
+  {
+    id: "72cbdbc6",
+    passage: "Researchers Eugeni Vidal-Tortosa and Robin Lovelace looked at the relationship between street lighting in a city and people's willingness to ride a bicycle. Their results suggest that poor street lighting can deter new or inexperienced cyclists from riding in a city but has little effect on experienced cyclists. Therefore, increasing the number of streetlights in a city could potentially _____",
+    instruction: "Which choice most logically completes the text?",
+    options: [
+      "decrease the number of new or inexperienced cyclists riding in the city.",
+      "increase the number of experienced cyclists riding in the city.",
+      "decrease the number of experienced cyclists riding in the city.",
+      "increase the number of new or inexperienced cyclists riding in the city."
+    ],
+    correct: 3,
+    explanation: "Bài nêu: thiếu đèn đường → cản trở người mới/chưa có kinh nghiệm, nhưng ít ảnh hưởng đến người có kinh nghiệm. Vậy: tăng đèn đường → loại bỏ rào cản cho người mới → tăng số người mới/chưa có kinh nghiệm đi xe đạp. Đáp án D là kết luận trực tiếp. A đảo ngược logic. B sai vì đèn đường ít ảnh hưởng đến người có kinh nghiệm. C cũng sai."
+  },
+  {
+    id: "25893fc7",
+    passage: "In many cultures, a handshake can create trust between people. Engineer João Avelino and his team are designing a robot to shake hands with a human in order to improve human-robot interactions. The robot hand adjusts its movements and pressure to better imitate the feel of a human hand. The researchers want the robot's handshake to feel realistic because _____",
+    instruction: "Which choice most logically completes the text?",
+    options: [
+      "lifelike handshakes may make people more comfortable interacting with robots.",
+      "it's easier to program a robot to perform handshakes than it is to program a robot to perform some other types of greetings.",
+      "people are less likely to interact with robots that don't look like humans.",
+      "the robot in the researchers' study may have uses other than interacting with humans."
+    ],
+    correct: 0,
+    explanation: "Mục tiêu của nhóm là cải thiện tương tác người-robot. Cái bắt tay tạo ra sự tin tưởng (câu đầu). Vậy bắt tay thực tế hơn → tạo tin tưởng hơn → người thoải mái hơn khi tương tác với robot. Đáp án A nắm đúng mục đích. B về lập trình — không liên quan đến mục tiêu. C và D đưa thêm thông tin ngoài bài."
+  },
+  {
+    id: "787729be",
+    passage: "Martin Dančák, Wewin Tjiasmanto, and colleagues have identified a new carnivorous plant species (Nepenthes pudica) in Indonesia. Like other carnivorous plants, N. pudica has pitfall traps, or pitchers, that capture prey, but unlike others, the pitchers of N. pudica are located underground. The researchers unearthed the new species on fairly dry ridges with surfaces that host few other plants and animals. Therefore, the researchers hypothesize that the N. pudica species likely _____",
+    instruction: "Which choice most logically completes the text?",
+    options: [
+      "represents one of many undiscovered carnivorous plant species in the region.",
+      "formed pitchers early in development to absorb more moisture.",
+      "is buried by nearby animals as they forage along the ridges for food.",
+      "evolved to have underground traps to access more prey than would surface traps."
+    ],
+    correct: 3,
+    explanation: "Bài nêu: sống ở địa hình khô, ít sinh vật. Bẫy của cây khác nằm trên mặt đất; N. pudica có bẫy dưới lòng đất — nơi ẩm hơn và có nhiều con mồi hơn (vì bề mặt khô, ít sinh vật). Kết luận: cây tiến hóa bẫy ngầm để tiếp cận con mồi nhiều hơn. Đáp án D nắm đúng lý luận này. A về các loài chưa được phát hiện — ngoài phạm vi. B về độ ẩm — không phải kết luận được nêu. C không có cơ sở."
+  },
+  {
+    id: "493c46bc",
+    passage: "In the South Pacific, New Caledonian crows use two different kinds of stick tools. One tool is complex. The crows shape a stick from a rare plant into a hook. The other tool is basic. The crows find a stick without a hook on the ground. The hooked tool is harder to get but is much better than the basic tool at removing prey from holes. When studying New Caledonian crows, ecologist Barbara Klump found that they hold the hooked tools in their claws when not using them, or they carefully put them in a safe place. The crows don't do the same with the basic tools. This suggests to Klump that the _____",
+    instruction: "Which choice most logically completes the text?",
+    options: [
+      "hooked stick tools are more valuable to the crows than the stick tools without hooks.",
+      "hooked stick tools are easier for most of the crows to hold than the stick tools without hooks.",
+      "crows prefer to share their hooked stick tools but don't share the stick tools without hooks.",
+      "crows realize that both kinds of stick tools are less effective than their claws are at removing prey from holes."
+    ],
+    correct: 0,
+    explanation: "Bài nêu: công cụ có móc khó kiếm hơn, hiệu quả hơn, và quạ cẩn thận giữ nó (giữ trong móng hoặc cất kỹ) — trong khi không làm vậy với công cụ đơn giản. Hành vi cẩn thận này cho thấy công cụ có móc quý giá hơn với chúng. Đáp án A là kết luận trực tiếp. B về việc cầm — không phải điểm chính. C về chia sẻ — không được đề cập. D đảo ngược bằng chứng (bài nói công cụ có móc hiệu quả hơn)."
+  },
+  {
+    id: "7a895def",
+    passage: "Georgia Douglas Johnson wrote many plays in the 1920s and 1930s. At the time, professional theater companies rarely put on plays by Black women, so few of Johnson's plays made it to the stage. Only a small number of her plays were published in her lifetime. But that doesn't mean that Johnson never learned what other people thought of her plays. Johnson hosted weekly get-togethers for fellow Black writers and artists in her Washington, D.C., home. Attendees would read and discuss one another's work, including Johnson's own. These gatherings could therefore serve as _____",
+    instruction: "Which choice most logically completes the text?",
+    options: [
+      "an occasion for professional theater companies to put on plays.",
+      "an opportunity for Johnson to get feedback on her plays.",
+      "a way for Johnson to learn about plays that were produced in other cities.",
+      "subject matter for future plays by Johnson."
+    ],
+    correct: 1,
+    explanation: "Bài nêu: Johnson không có nhiều cơ hội biết ý kiến người khác về tác phẩm của mình (ít được dàn dựng, ít được xuất bản). Các buổi họp mặt nơi mọi người đọc và thảo luận tác phẩm của nhau → Johnson có thể nhận phản hồi về kịch của mình. Đáp án B nắm đúng logic bù đắp này. A, C, D đều không được hỗ trợ bởi bài."
+  },
+  {
+    id: "eca09a92",
+    passage: "If an animal has been extinct for a long time, how can scientists learn what color it was? One group of scientists came up with a possible answer. When the scientists examined the fossilized feather of an extinct bird, they found melanosomes in it. Melanosomes produce pigment, or grains of color, inside cells. Because melanosomes are shaped differently depending on which colors they produce, the scientists hypothesized that they could _____",
+    instruction: "Which choice most logically completes the text?",
+    options: [
+      "show how melanosomes can be found in fossils belonging to animals from other extinct species.",
+      "determine the colors of the bird based on the appearance of the melanosomes in the feather.",
+      "explain why the melanosomes in the feather were so well preserved.",
+      "identify the colors of extinct animals whose fossils lack melanosomes."
+    ],
+    correct: 1,
+    explanation: "Logic trong bài: melanosome tạo ra màu sắc → hình dạng của melanosome khác nhau tùy theo màu sắc chúng tạo ra → nhìn hình dạng melanosome trong hóa thạch có thể xác định màu sắc của con chim. Đáp án B là kết luận trực tiếp từ chuỗi logic này. A về việc tìm melanosome ở các loài khác — ngoài phạm vi. C về lý do bảo tồn — không liên quan. D sai vì bài chỉ nói về hóa thạch CÓ melanosome."
+  },
+  {
+    id: "ead0fd9b",
+    passage: "A typical string quartet consists of two violin players, a viola player, and a cello player. When a string quartet performs, one violinist and the cellist usually sit facing the audience. The violist and the other violinist usually sit facing each other. This seating arrangement causes the viola's carved sound openings, or f-holes, to be angled away from the audience. Therefore, if the viola player has a musical solo and wants to make sure that the audience can hear it clearly, the violist typically _____",
+    instruction: "Which choice most logically completes the text?",
+    options: [
+      "instructs the other members of the quartet to play louder.",
+      "plays at the same volume as the cellist.",
+      "shifts position in order to face outwards toward the audience.",
+      "looks at the sheet music instead of looking at the audience."
+    ],
+    correct: 2,
+    explanation: "Bài nêu: vị trí ngồi thông thường khiến lỗ âm thanh của đàn viola hướng ra xa khán giả. Nếu viola muốn khán giả nghe rõ solo, cần khắc phục vấn đề này bằng cách quay mặt về phía khán giả (để lỗ âm thanh hướng đúng hướng). Đáp án C là giải pháp logic trực tiếp. A, B, D không giải quyết vấn đề hướng lỗ âm thanh."
+  },
+  {
+    id: "9077be25",
+    passage: "Alice Guy-Blaché directed hundreds of films between 1896 and 1920. She wanted audiences to feel like they were watching real people on screen. She would encourage actors in her films to behave naturally. Guy-Blaché even hung a large sign reading \"Be Natural\" in the studio where she made her films. At the time, films lacked sound, so actors needed to rely solely on their bodies and facial expressions to convey emotions. As a result, actors tended to highly exaggerate their actions and expressions. The style of acting in Guy-Blaché's films was therefore _____",
+    instruction: "Which choice most logically completes the text?",
+    options: [
+      "copied by many of Guy-Blaché's peers.",
+      "familiar to actors who had worked on other directors' films.",
+      "very unusual for the period.",
+      "better than film acting today."
+    ],
+    correct: 2,
+    explanation: "Bài nêu: thời đó, phim không có tiếng, diễn viên thường phóng đại hành động và biểu cảm. Còn Guy-Blaché thì yêu cầu diễn tự nhiên. Vậy phong cách của bà rất khác với xu hướng chung → rất bất thường trong thời đó. Đáp án C là kết luận trực tiếp. A nói 'được nhiều người học theo' — bài không nói điều này. B đảo ngược logic. D là so sánh không có trong bài."
+  },
+  {
+    id: "1d0b5bf4",
+    passage: "To create the poems in her 2017 collection One Last Word, poet Nikki Grimes used a writing method called the golden shovel. This method often involves choosing a line from an existing poem and then using each word from that line as the last word of each line in a new poem. Grimes wanted the poems in One Last Word to honor important Black poets of the past, so she chose lines by poets such as Langston Hughes and Georgia Douglas Johnson. Writing in this way can be challenging and might seem as though it would produce awkward poems. However, reviewers praised One Last Word as a beautiful and powerful tribute to the poets who inspired it. This reaction suggests that _____",
+    instruction: "Which choice most logically completes the text?",
+    options: [
+      "most reviewers didn't understand Grimes's goal for One Last Word.",
+      "Grimes successfully used the golden shovel method to achieve her goal for One Last Word.",
+      "Langston Hughes and Georgia Douglas Johnson are two of Grimes's favorite poets.",
+      "Grimes inspired many other writers to create poems using the golden shovel method."
+    ],
+    correct: 1,
+    explanation: "Bài nêu: Grimes muốn vinh danh các nhà thơ da đen; phương pháp golden shovel có thể khó và tạo ra thơ vụng; nhưng các nhà phê bình khen ngợi tác phẩm là 'tuyến cống đẹp và mạnh mẽ'. Kết luận: bà đã thành công trong việc sử dụng phương pháp này để đạt mục tiêu. Đáp án B nắm đúng kết luận này. A đảo ngược ý nghĩa. C và D đưa thêm thông tin ngoài bài."
+  },
+  {
+    id: "5b4829d2",
+    passage: "Researchers wanted to study how consumers' reactions to an ad may be affected by other ads. The researchers began by showing study participants an ad for a product, with some seeing a less detailed ad and others seeing a more detailed one. Then, all participants viewed the same second ad for a store and shared their opinion of the store based on this second ad. Participants who had first seen an ad less detailed than the second ad had a higher opinion of the store than the participants who had first seen a more detailed ad. The researchers concluded that reactions to an ad may be affected by _____",
+    instruction: "Which choice most logically completes the text?",
+    options: [
+      "the number of people who viewed the ad.",
+      "the length of time viewing previous ads.",
+      "the amount of detail viewed in previous ads.",
+      "the time of day that the ad is viewed."
+    ],
+    correct: 2,
+    explanation: "Thí nghiệm so sánh: người xem quảng cáo sản phẩm ít chi tiết hơn → đánh giá cửa hàng cao hơn; người xem quảng cáo chi tiết hơn → đánh giá thấp hơn. Biến số duy nhất là mức độ chi tiết của quảng cáo trước đó. Kết luận: phản ứng với quảng cáo bị ảnh hưởng bởi lượng chi tiết trong quảng cáo đã xem trước. Đáp án C nắm chính xác. A, B, D không phải là biến số trong thí nghiệm."
+  },
+  {
+    id: "b4da6aaf",
+    passage: "The musical Hadestown was produced off-Broadway in New York in 2016. A revised version of the musical premiered on Broadway in 2019, in a larger production. In a review of the Broadway production, theater critic Jesse Green enthusiastically praised the musical's storytelling. However, Green also explained that he had seen the earlier version of Hadestown in 2016 and had found the storytelling to be very confusing. This suggests that in Green's view, _____",
+    instruction: "Which choice most logically completes the text?",
+    options: [
+      "the 2016 version of Hadestown had fewer storytelling problems than the 2019 version did.",
+      "Hadestown should have had a larger production in 2019 than it actually did.",
+      "the 2019 version of Hadestown was less enjoyable than the 2016 version.",
+      "Hadestown improved greatly between 2016 and its premiere on Broadway."
+    ],
+    correct: 3,
+    explanation: "Bài nêu: năm 2016 Green thấy cốt truyện rất khó hiểu; năm 2019 ông khen ngợi nhiệt tình. Từ 'confusing' đến 'enthusiastically praised' = cải thiện rõ rệt. Đáp án D nắm đúng sự chuyển đổi này. A đảo ngược — bài nói 2016 là confusing (vấn đề nhiều hơn). B về quy mô sản xuất — ngoài phạm vi. C đảo ngược hoàn toàn."
+  },
+  {
+    id: "93cad661",
+    passage: "A main goal of the Association for the Advancement of Creative Musicians (AACM), an arts organization founded in 1965, is to advance new works by Black musicians. The AACM achieves this goal in part by focusing on young artists. By having established musicians and composers serve as mentors, the AACM gives young artists the benefits of expert technical training and creative guidance. Numerous organizations offer similar kinds of support to new generations of painters, writers, and other artists, suggesting that _____",
+    instruction: "Which choice most logically completes the text?",
+    options: [
+      "artists of all ages benefit more from technical training than from creative guidance.",
+      "many arts organizations recognize the importance of providing opportunities for young artists to learn from experienced mentors.",
+      "most established artists could become even better artists by serving as mentors.",
+      "finding a mentor is more important for musicians than it is for painters, writers, and other types of artists."
+    ],
+    correct: 1,
+    explanation: "Bài nêu AACM dùng nghệ sĩ lành nghề làm mentor cho người trẻ; nhiều tổ chức khác cũng làm điều tương tự. Kết luận: nhiều tổ chức nghệ thuật nhận ra tầm quan trọng của việc tạo cơ hội cho nghệ sĩ trẻ học từ mentor có kinh nghiệm. Đáp án B nắm đúng điều này. A không có cơ sở (bài không so sánh technical vs creative). C về lợi ích của mentor — không phải điểm chính. D đảo ngược — bài nói nhiều loại nghệ sĩ đều được hỗ trợ."
+  }
+];
+
+let userAnswers = {};
+let score = { correct: 0, wrong: 0, total: 0 };
+
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach((b,i) => {
+    b.classList.toggle('active', ['theory','practice','summary'][i] === tab);
+  });
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-'+tab).classList.add('active');
+  if(tab === 'summary') renderSummary();
+}
+
+function buildQuiz() {
+  const container = document.getElementById('questions-container');
+  container.innerHTML = '';
+  const dots = document.getElementById('progress-dots');
+  dots.innerHTML = '';
+
+  QUESTIONS.forEach((q, idx) => {
+    // dot
+    const dot = document.createElement('div');
+    dot.className = 'dot';
+    dot.id = `dot-${idx}`;
+    dots.appendChild(dot);
+
+    // card
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = `card-${idx}`;
+
+    const letters = ['A','B','C','D'];
+    const optionsHTML = q.options.map((opt, oi) => `
+      <li class="option" id="opt-${idx}-${oi}" onclick="selectOption(${idx}, ${oi})">
+        <span class="opt-letter">${letters[oi]}</span>
+        <span>${opt}</span>
+      </li>
+    `).join('');
+
+    card.innerHTML = `
+      <div class="q-card-head">
+        <span class="q-num">Câu ${idx+1}</span>
+        <span class="q-badge">Inferences · Easy</span>
+        <span class="q-status-icon" id="status-${idx}">○</span>
+      </div>
+      <div class="q-body">
+        <div class="q-passage">${q.passage.replace(/_____/, '<span style="border-bottom:2px solid var(--gold);padding:0 6px;font-weight:600;">_____</span>')}</div>
+        <div class="q-instruction">${q.instruction}</div>
+        <ul class="options" id="options-${idx}">${optionsHTML}</ul>
+      </div>
+      <div class="explanation" id="exp-${idx}">
+        <div class="exp-title">💡 Giải thích</div>
+        <div class="exp-text">${q.explanation}</div>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+  updateScoreText();
+}
+
+function selectOption(qIdx, optIdx) {
+  if(userAnswers[qIdx] !== undefined) return; // already answered
+
+  userAnswers[qIdx] = optIdx;
+  const q = QUESTIONS[qIdx];
+  const correct = q.correct;
+  const isCorrect = optIdx === correct;
+
+  if(isCorrect) score.correct++;
+  else score.wrong++;
+  score.total++;
+
+  // Style options
+  for(let i = 0; i < 4; i++) {
+    const el = document.getElementById(`opt-${qIdx}-${i}`);
+    el.classList.add('disabled');
+    if(i === optIdx && isCorrect) el.classList.add('correct');
+    else if(i === optIdx && !isCorrect) el.classList.add('wrong');
+    else if(i === correct && !isCorrect) el.classList.add('reveal-correct');
+  }
+
+  // Status icon
+  document.getElementById(`status-${qIdx}`).textContent = isCorrect ? '✅' : '❌';
+
+  // Dot
+  const dot = document.getElementById(`dot-${qIdx}`);
+  dot.className = `dot ${isCorrect ? 'answered-correct' : 'answered-wrong'}`;
+
+  // Show explanation
+  document.getElementById(`exp-${qIdx}`).classList.add('show');
+
+  updateScoreText();
+}
+
+function updateScoreText() {
+  const el = document.getElementById('score-text');
+  el.textContent = `${score.total} / ${QUESTIONS.length} đã trả lời  •  ✅ ${score.correct}  ❌ ${score.wrong}`;
+}
+
+function resetQuiz() {
+  userAnswers = {};
+  score = { correct: 0, wrong: 0, total: 0 };
+  buildQuiz();
+}
+
+function renderSummary() {
+  const card = document.getElementById('summary-card');
+  if(score.total === 0) {
+    card.innerHTML = `<p style="color:#888;font-size:15px;">Hoàn thành bài tập để xem kết quả tổng hợp.</p>`;
+    return;
+  }
+  const pct = Math.round((score.correct / score.total) * 100);
+  const pctDeg = pct + '%';
+  let msg = pct >= 80 ? '🎉 Xuất sắc! Bạn đã nắm vững kỹ năng Inferences.' :
+            pct >= 60 ? '👍 Khá tốt! Hãy ôn lại phần lý thuyết và thử lại.' :
+            '📖 Hãy đọc kỹ phần lý thuyết rồi làm lại nhé!';
+
+  card.innerHTML = `
+    <div class="summary-score-ring" style="--pct:${pctDeg}">
+      <span class="summary-score-num">${pct}%</span>
+    </div>
+    <div class="summary-h">Kết quả của bạn</div>
+    <div class="summary-sub">${msg}</div>
+    <div class="summary-row">
+      <div class="summary-item">
+        <div class="summary-item-num">${score.total}</div>
+        <div class="summary-item-label">Đã trả lời</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-item-num g">${score.correct}</div>
+        <div class="summary-item-label">Đúng</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-item-num r">${score.wrong}</div>
+        <div class="summary-item-label">Sai</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-item-num">${QUESTIONS.length - score.total}</div>
+        <div class="summary-item-label">Chưa làm</div>
+      </div>
+    </div>
+    <button class="btn-retry" onclick="resetQuiz(); switchTab('practice');">↺ Làm lại từ đầu</button>
+  `;
+}
+
+buildQuiz();
+</script>
+</body>
+</html>
